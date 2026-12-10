@@ -50,3 +50,11 @@ A full-stack Personal Finance Tracker web application built with **Node.js**, **
    npm start
    ```
    Visit `http://localhost:3000` in your browser.
+
+## Deploying to Render
+
+1. Push this repository to GitHub.
+2. In Render, create a new Blueprint and select this repository. Render reads `render.yaml` to create the Node web service and PostgreSQL database.
+3. Apply the Blueprint. The app initializes and seeds a new empty database on first startup; subsequent starts preserve existing data.
+
+The Blueprint uses Render's free plans. Free web services can spin down when idle, and free PostgreSQL databases expire after 30 days. Render provides a 14-day grace period to upgrade an expired database before deleting it and its data.

@@ -4,7 +4,7 @@
   "description": "A modern full-stack Personal Finance Tracker built with Node.js, Express, PostgreSQL, and Chart.js.",
   "main": "server/server.js",
   "scripts": {
-    "start": "node server/server.js",
+    "start": "node scripts/start.js",
     "dev": "nodemon server/server.js",
     "db:init": "node -e \"require('dotenv').config(); const fs = require('fs'); const { Pool } = require('pg'); const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false }); (async () => { await pool.query(fs.readFileSync('database/schema.sql', 'utf8')); await pool.query(fs.readFileSync('database/seed.sql', 'utf8')); console.log('Database initialized and seeded!'); await pool.end(); })();\""
   },
