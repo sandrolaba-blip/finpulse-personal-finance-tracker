@@ -3,6 +3,7 @@ const path = require('path');
 const db = require('../server/config/db');
 
 async function initializeDatabaseIfEmpty() {
+  console.log('Connecting to PostgreSQL to verify the application schema.');
   const client = await db.pool.connect();
 
   try {
@@ -28,6 +29,7 @@ async function initializeDatabaseIfEmpty() {
     }
 
     await client.query('COMMIT');
+    console.log('Application database is ready.');
   } catch (error) {
     await client.query('ROLLBACK');
     throw error;
